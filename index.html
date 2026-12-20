@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zübeyde Ulusal | Kişisel Sayfam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #800020; /* Bordo */
+            --secondary: #3a7ca5; /* Mavi */
+            --accent: #f4a261;
+            --text: #222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            overflow-x: hidden;
+            background-color: #fdfbf7;
+        }
+
+        /* Üst Navigasyon */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Daha Renkli ve Canlı Dil Seçici */
+        .lang-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #f4a261 50%, #3a7ca5 100%);
+            padding: 3px;
+            border-radius: 25px;
+            box-shadow: 0 4px 14px rgba(58, 124, 165, 0.25);
+        }
+
+        .lang-inner {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #800020, #3a7ca5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #google_translate_element {
+            display: flex;
+            align-items: center;
+        }
+        .goog-te-gadget-simple {
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+        }
+        .goog-te-gadget-simple span {
+            color: #1f2937 !important;
+        }
+        .goog-te-gadget-icon,
+        .goog-te-gadget-simple img {
+            display: none !important;
+        }
+
+        /* Genel Bölüm Stilleri */
+        section {
+            min-height: 100vh;
+            padding: 105px 8% 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.22;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(12deg); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1150px;
+        }
+
+        /* 1. BÖLÜM: GİRİŞ */
+        #giris {
+            background: linear-gradient(135deg, #fff5f5 0%, #e0f2fe 100%);
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap-reverse;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: #444;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(128,0,32,0.25);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(58,124,165,0.3);
+        }
+
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 280px;
+        }
+
+        .hero-img img {
+            width: 340px;
+            height: 410px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 6px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 2. BÖLÜM: HAKKIMDA & KARADENİZ */
+        #hakkimda {
+            background: linear-gradient(135deg, #e8f5e9 0%, #dcedc8 50%, #f1f8e9 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 35px;
+            color: #1b4332;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card .caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #1b4332;
+        }
+
+        /* 3. BÖLÜM: KİTAP KÖŞESİ */
+        #kitaplar {
+            background: linear-gradient(135deg, #fefae0 0%, #faedcd 100%);
+        }
+
+        #kitaplar .section-title {
+            color: #6b4226;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .book-card {
+            background: rgba(255,255,255,0.92);
+            padding: 22px;
+            border-radius: 18px;
+            border-left: 5px solid #bc6c25;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+
+        .book-card h3 {
+            color: #5c3a21;
+            margin-bottom: 6px;
+        }
+
+        .book-card span {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #bc6c25;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .interactive-box {
+            background: rgba(255,255,255,0.92);
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .input-group input, .input-group select {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #d4a373;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .user-list {
+            margin-top: 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .list-item {
+            background: #fdf8f0;
+            padding: 12px 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e6ccb2;
+        }
+
+        /* 4. BÖLÜM: MÜZİK & SPOTIFY */
+        #muzik {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+        }
+
+        #muzik .section-title {
+            color: #1db954;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .song-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .song-card h3 {
+            margin-bottom: 5px;
+            color: #1db954;
+        }
+
+        .song-card p {
+            font-size: 0.9rem;
+            color: #d1d5db;
+            margin-bottom: 12px;
+        }
+
+        .song-card a {
+            display: inline-block;
+            background: #1db954;
+            color: #000;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+
+        .song-card a:hover {
+            transform: scale(1.05);
+        }
+
+        #muzik .interactive-box {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        #muzik .list-item {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* 5. BÖLÜM: İLETİŞİM & MAİL */
+        #iletisim {
+            min-height: 55vh;
+            background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 100%);
+            text-align: center;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 45px 30px;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .contact-card h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: #444;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .mail-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #800020 0%, #3a7ca5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(128,0,32,0.25);
+            transition: all 0.3s ease;
+        }
+
+        .mail-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 24px rgba(58,124,165,0.35);
+        }
+
+        footer {
+            background: #0d1117;
+            color: #aaa;
+            text-align: center;
+            padding: 22px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #f4a261;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#giris" class="logo">Zübeyde Ulusal</a>
+        <nav>
+            <a href="#giris">Ana Sayfa</a>
+            <a href="#hakkimda">Ben & Karadeniz</a>
+            <a href="#kitaplar">Kitap Önerileri</a>
+            <a href="#muzik">Spotify & Müzik</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <div class="lang-box" title="Dil Seç">
+            <div class="lang-inner">
+                <span class="lang-badge">🌐 Dil</span>
+                <div id="google_translate_element"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. BÖLÜM: GİRİŞ -->
+    <section id="giris">
+        <div class="floating-bg">
+            <span class="floating-item" style="top:15%; left:5%;">✨</span>
+            <span class="floating-item" style="top:70%; left:10%; animation-delay:1s;">🌸</span>
+            <span class="floating-item" style="top:20%; right:8%; animation-delay:2s;">🌊</span>
+            <span class="floating-item" style="bottom:15%; right:15%; animation-delay:3s;">🤍</span>
+        </div>
+        <div class="content-wrapper hero-container">
+            <div class="hero-text">
+                <h1>Merhaba, Ben Zübeyde Ulusal! 👋</h1>
+                <p>
+                    İstanbul'da yaşayan, Karadeniz rüzgarıyla büyümüş, kitapların ve müziğin iyileştirici gücüne inanan bir Sosyal Hizmet öğrencisiyim. Aşağıda memleketimden esintileri, kitap önerilerimi ve favori şarkılarımı keşfedebilirsin!
+                </p>
+                <a href="#hakkimda" class="btn">Beni ve Memleketimi Tanı →</a>
+            </div>
+            <div class="hero-img">
+                <img
+                    data-candidates="profil.jpg,IMG-20261220-WA0084.jpg,images/profil.jpg,profil.JPG,profil.jpeg"
+                    data-label="Zübeyde Profil (profil.jpg)"
+                    src="profil.jpg"
+                    alt="Zübeyde Ulusal"
+                    onerror="tryNextImage(this)"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BÖLÜM: HAKKIMDA & KARADENİZ -->
+    <section id="hakkimda">
+        <div class="floating-bg">
+            <span class="floating-item" style="top:12%; left:4%; font-size:3rem;">🍵</span>
+            <span class="floating-item" style="top:60%; left:6%; animation-delay:1.5s; font-size:2.8rem;">🌿</span>
+            <span class="floating-item" style="top:18%; right:5%; animation-delay:2.5s; font-size:3rem;">⛰️</span>
+            <span class="floating-item" style="bottom:18%; right:8%; animation-delay:0.8s; font-size:3rem;">☕</span>
+            <span class="floating-item" style="top:45%; right:18%; animation-delay:3s; font-size:2.5rem;">🌧️</span>
+        </div>
+        <div class="content-wrapper">
+            <h2 class="section-title">Ben Kimim & Memleketim Karadeniz 🌿🍵</h2>
+            <div class="about-card">
+                <p>
+                    Ben <strong>Zübeyde</strong>, 20 yaşındayım ve <strong>İstanbul Sabahattin Zaim Üniversitesi</strong>'nde <strong>Sosyal Hizmet</strong> bölümü 2. sınıf öğrencisiyim. İnsanlara dokunmayı, gönüllülük projelerinde yer almayı ve yeni yerler keşfetmeyi çok seviyorum.
+                </p>
+                <br>
+                <p>
+                    Aslen <strong>Trabzon Ofluyum</strong>. Yazları o eşsiz yeşil doğaya, sisli dağlara ve taze çay kokusuna kavuşmak için <strong>Trabzon Of</strong> ve <strong>Rize Kalkandere</strong>'ye gitmek bana dünyanın en büyük huzurunu veriyor. İnce belli bardakta demli bir Karadeniz çayı ve yemyeşil yayla havası benim vazgeçilmezim!
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="photo-card">
+                    <img
+                        data-candidates="trabzon-of.jpg,IMG-20261220-WA0086.jpg,images/trabzon-of.jpg,trabzon-of.JPG,trabzon-of.jpeg"
+                        data-label="Trabzon Of (trabzon-of.jpg)"
+                        src="trabzon-of.jpg"
+                        alt="Trabzon Of"
+                        onerror="tryNextImage(this)"
+                    >
+                    <div class="caption">📍 Trabzon - Of (Yeşilin ve Bulutların Buluşması)</div>
+                </div>
+                <div class="photo-card">
+                    <img
+                        data-candidates="rize-kalkandere.jpg,IMG-20261220-WA0088.jpg,images/rize-kalkandere.jpg,rize-kalkandere.JPG,rize-kalkandere.jpeg"
+                        data-label="Rize Kalkandere (rize-kalkandere.jpg)"
+                        src="rize-kalkandere.jpg"
+                        alt="Rize Kalkandere"
+                        onerror="tryNextImage(this)"
+                    >
+                    <div class="caption">📍 Rize - Kalkandere (Penceremden Çay Bahçeleri)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BÖLÜM: KİTAP ÖNERİLERİ -->
+    <section id="kitaplar">
+        <div class="floating-bg">
+            <span class="floating-item" style="top:15%; left:5%; font-size:3rem;">📚</span>
+            <span class="floating-item" style="bottom:20%; left:8%; animation-delay:1.2s; font-size:2.8rem;">📖</span>
+            <span class="floating-item" style="top:22%; right:6%; animation-delay:2.2s; font-size:3rem;">✒️</span>
+            <span class="floating-item" style="bottom:15%; right:10%; animation-delay:0.5s; font-size:2.6rem;">🔖</span>
+        </div>
+        <div class="content-wrapper">
+            <h2 class="section-title">Dünya Klasikleri & Kitap Önerilerim 📚</h2>
+            
+            <div class="book-grid">
+                <div class="book-card">
+                    <h3>Kürk Mantolu Madonna</h3>
+                    <span>Sabahattin Ali</span>
+                    <p>İç dünyası derin, insanın ruhuna dokunan zamansız bir başyapıt.</p>
+                </div>
+                <div class="book-card">
+                    <h3>Çizgili Pijamalı Çocuk</h3>
+                    <span>John Boyne</span>
+                    <p>Masumiyetin ve dostluğun en zor zamanlardaki etkileyici hikayesi.</p>
+                </div>
+                <div class="book-card">
+                    <h3>Yakıcı Sır</h3>
+                    <span>Stefan Zweig</span>
+                    <p>Çocukluktan büyümeye geçişin psikolojik derinliğini harika anlatan bir klasik.</p>
+                </div>
+                <div class="book-card">
+                    <h3>Suç ve Ceza</h3>
+                    <span>Fyodor Dostoyevski</span>
+                    <p>Dünya klasiklerinin zirvesi, vicdan ve insan psikolojisi üzerine eşsiz bir roman.</p>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <h3>Bana Kitap Öner! ✍️</h3>
+                <p style="font-size:0.95rem; color:#555;">Senin de "bunu mutlaka okumalısın" dediğin bir kitap varsa aşağıdan ekleyebilirsin:</p>
+                <div class="input-group">
+                    <input type="text" id="bookTitle" placeholder="Kitap Adı (örn: Simyacı)">
+                    <input type="text" id="bookAuthor" placeholder="Yazar (örn: Paulo Coelho)">
+                    <button class="btn" onclick="addBook()">Öneriyi Ekle</button>
+                </div>
+                <div id="userBookList" class="user-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BÖLÜM: SPOTIFY & MÜZİK -->
+    <section id="muzik">
+        <div class="floating-bg">
+            <span class="floating-item" style="top:12%; left:5%; font-size:3rem;">🎧</span>
+            <span class="floating-item" style="top:65%; left:7%; animation-delay:1s; font-size:2.8rem;">🎵</span>
+            <span class="floating-item" style="top:20%; right:6%; animation-delay:2s; font-size:3rem;">🎶</span>
+            <span class="floating-item" style="bottom:18%; right:12%; animation-delay:2.8s; font-size:2.6rem;">🎤</span>
+        </div>
+        <div class="content-wrapper">
+            <h2 class="section-title">Spotify Köşesi & Favori Şarkılarım 🎧🎶</h2>
+
+            <div class="music-grid">
+                <div class="song-card">
+                    <h3>Kökten Sonra</h3>
+                    <p>İsmail Türüt • Karadeniz Esintisi 🌿</p>
+                    <a href="https://open.spotify.com/search/Ismail%20Turut%20Kokten%20Sonra" target="_blank">Spotify'da Dinle ▶</a>
+                </div>
+                <div class="song-card">
+                    <h3>Affet / Nilüfer</h3>
+                    <p>Müslüm Gürses • Damar & Klasik 🎙️</p>
+                    <a href="https://open.spotify.com/search/Muslum%20Gurses%20Affet" target="_blank">Spotify'da Dinle ▶</a>
+                </div>
+                <div class="song-card">
+                    <h3>Saygımdan</h3>
+                    <p>Ebru Gündeş • Türkçe Pop ✨</p>
+                    <a href="https://open.spotify.com/search/Ebru%20Gundes%20Saygimdan" target="_blank">Spotify'da Dinle ▶</a>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <h3>Moduna Göre Şarkı Öner! 🎵</h3>
+                <p style="font-size:0.95rem; color:#d1d5db;">Şu anki modunu seç ve dinlemem için bir şarkı bırak:</p>
+                <div class="input-group">
+                    <select id="songMood">
+                        <option value="🌿 Karadeniz / Huzurlu">🌿 Karadeniz / Huzurlu</option>
+                        <option value="😢 Duygusal / Damar">😢 Duygusal / Damar</option>
+                        <option value="🎉 Enerjik / Pop">🎉 Enerjik / Pop</option>
+                        <option value="☕ Kahve & Kitap Modu">☕ Kahve & Kitap Modu</option>
+                    </select>
+                    <input type="text" id="songName" placeholder="Şarkı ve Sanatçı Adı">
+                    <button class="btn" style="background:#1db954; color:#000;" onclick="addSong()">Listeye Ekle</button>
+                </div>
+                <div id="userSongList" class="user-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BÖLÜM: İLETİŞİM -->
+    <section id="iletisim">
+        <div class="floating-bg">
+            <span class="floating-item" style="top:20%; left:8%; font-size:2.8rem;">💌</span>
+            <span class="floating-item" style="bottom:20%; right:10%; animation-delay:1.5s; font-size:2.8rem;">✉️</span>
+        </div>
+        <div class="content-wrapper">
+            <div class="contact-card">
+                <h2>Bana Bir Şey mi Sormak İstiyorsun? 💌</h2>
+                <p>
+                    Aklına takılan bir soru varsa, kitap veya müzik önermek istersen ya da sadece merhaba demek istersen bana aşağıdaki e-posta adresimden her zaman yazabilirsin!
+                </p>
+                <a href="mailto:zu.ulusal@gmail.com" class="mail-btn">📧 zu.ulusal@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Zübeyde Ulusal | Trabzon Of & İstanbul • İletişim: <a href="mailto:zu.ulusal@gmail.com">zu.ulusal@gmail.com</a>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'tr',
+                includedLanguages: 'tr,en,ar,de,ko,th',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Akıllı Resim Yedekleme & Etkileşim -->
+    <script>
+        function tryNextImage(img) {
+            const candidates = (img.dataset.candidates || '').split(',').map(s => s.trim()).filter(Boolean);
+            let idx = Number(img.dataset.tryIndex || 0) + 1;
+            if (idx < candidates.length) {
+                img.dataset.tryIndex = idx;
+                img.src = candidates[idx];
+            } else {
+                const label = img.dataset.label || 'resim';
+                const placeholder = document.createElement('div');
+                placeholder.style.cssText = 'width:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#f3f4f6;color:#374151;border-radius:18px;border:2px dashed #9ca3af;font-size:0.95rem;';
+                placeholder.innerHTML = `<strong>📷 Görsel Bulunamadı</strong><span style="margin-top:8px;">GitHub'da <code>index.html</code> ile aynı yere <b>${label}</b> dosyasını yükle.</span>`;
+                img.replaceWith(placeholder);
+            }
+        }
+
+        function addBook() {
+            const title = document.getElementById('bookTitle').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            if (!title) {
+                alert("Lütfen en azından bir kitap adı yaz!");
+                return;
+            }
+            const list = document.getElementById('userBookList');
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<span><strong>${title}</strong> ${author ? '- ' + author : ''}</span> <span style="font-size:0.8rem; color:#bc6c25;">📖 Önerildi</span>`;
+            list.prepend(item);
+            document.getElementById('bookTitle').value = '';
+            document.getElementById('bookAuthor').value = '';
+        }
+
+        function addSong() {
+            const mood = document.getElementById('songMood').value;
+            const song = document.getElementById('songName').value.trim();
+            if (!song) {
+                alert("Lütfen bir şarkı adı yaz!");
+                return;
+            }
+            const list = document.getElementById('userSongList');
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<span><strong>${song}</strong> <small style="color:#d1d5db;">(${mood})</small></span> <a href="https://open.spotify.com/search/${encodeURIComponent(song)}" target="_blank" style="color:#1db954; text-decoration:none; font-weight:600; font-size:0.85rem;">Spotify'da Aç ↗</a>`;
+            list.prepend(item);
+            document.getElementById('songName').value = '';
+        }
+    </script>
+</body>
+</html>
